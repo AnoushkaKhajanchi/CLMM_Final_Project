@@ -52,6 +52,29 @@ def strict_calls(messages):
             rejected.append({'raw_call': call, 'reason': str(error)})
     return accepted, rejected, repaired
 
+def split_fact_notes(calls):
+    """File each line of a multi-line semantic insert as its own note. Returns (calls, split_count).
+
+    Mem-alpha saves a whole chunk (~16 facts) as one note. In the writer diagnostics it updated
+    an old fact only when that fact was alone in its own note, never when it was one line of a
+    bigger note. Splitting changes how notes are filed, not what Mem-alpha decided to save.
+    Only semantic inserts are split; updates, deletes and other memory types pass through."""
+    out, split_count = [], 0
+    for call in calls:
+        args = call['arguments']
+        lines = [line.strip() for line in str(args.get('content', '')).splitlines() if line.strip()]
+        if call['name'] == 'new_memory_insert' and args.get('memory_type') == 'semantic_memory' and len(lines) > 1:
+            out.extend({'name': call['name'], 'arguments': {**args, 'content': line}} for line in lines)
+            split_count += 1
+        else:
+            out.append(call)
+    return out, split_count
+
+def duplicate_ids(state):
+    """Diagnostics only: memory IDs used by more than one semantic/episodic note."""
+    ids = Counter(mid for kind in ['semantic', 'episodic'] for entry in state.get(kind, []) for mid in entry)
+    return sorted(mid for mid, n in ids.items() if n > 1)
+
 def tokens(text):
     return set(re.findall(r'[a-z]+', text.lower())) - {'the','is','in','of','a','an','and','with','to','source','fact','id'}
 

@@ -1,7 +1,7 @@
 import unittest,sys,json,ast
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from protocol import strict_calls,retrieve_entries,writer_suffix,diagnostic_cases,reader_messages,require_reader_controls,numbered_lines
+from protocol import strict_calls,retrieve_entries,writer_suffix,diagnostic_cases,reader_messages,require_reader_controls,numbered_lines,split_fact_notes,duplicate_ids
 ROOT=Path(__file__).resolve().parents[1]
 class ProtocolTests(unittest.TestCase):
  def test_reject_truncated_json(self):
@@ -22,6 +22,15 @@ class ProtocolTests(unittest.TestCase):
   chunk='\n'.join(f'{50+i}. {p} lives in Rome.' for i,p in enumerate(people))
   ids={c['memory_id'] for c in retrieve_entries(state,chunk)}
   self.assertTrue({f'id{i}' for i in range(10)}<=ids)
+ def test_split_fact_notes_one_fact_per_note(self):
+  block={'name':'new_memory_insert','arguments':{'memory_type':'semantic_memory','content':'[source_fact_id=1] Ada lives in Paris.\n\n[source_fact_id=2] Ben likes chess.'}}
+  diary={'name':'new_memory_insert','arguments':{'memory_type':'episodic_memory','content':'line one\nline two'}}
+  update={'name':'memory_update','arguments':{'memory_type':'semantic_memory','memory_id':'x','new_content':'a\nb'}}
+  out,n=split_fact_notes([block,diary,update])
+  self.assertEqual(n,1)
+  self.assertEqual([c['arguments'].get('content') for c in out[:2]],['[source_fact_id=1] Ada lives in Paris.','[source_fact_id=2] Ben likes chess.'])
+  self.assertEqual(out[2:],[diary,update])
+  self.assertEqual(duplicate_ids({'semantic':[{'a':'x'},{'a':'y'},{'b':'z'}],'episodic':[]}),['a'])
  def test_provenance_tag_anywhere_on_line(self):
   state={'semantic':[{'a':'[source_fact_id=1] Ada lives in Rome.\nBen likes chess. [source_fact_id=2]\nNo tag here.'}]}
   self.assertEqual(numbered_lines(state)['annotated_lines'],2)
