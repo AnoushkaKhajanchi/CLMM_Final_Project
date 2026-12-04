@@ -1,0 +1,33 @@
+{
+  "scope": "Post-hoc analyst mappings for the 40 development questions; never supplied to models. Alternative paths describe evidence-compatible wrong answers, not observed internal reasoning.",
+  "single_hop": {
+    "0": [310], "1": [259], "2": [186], "3": [86], "4": [63], "8": [439], "9": [454], "16": [260], "18": [221], "19": [188], "22": [23], "33": [403], "36": [364], "40": [409], "59": [346], "74": [180], "80": [169], "86": [280], "91": [217], "99": [227]
+  },
+  "multi_hop": {
+    "0": [146,335,322], "1": [175,450], "2": [417,389], "3": [418,348,179], "4": [419,321], "8": [441,127], "16": [405,348], "30": [181,399,101], "32": [221,188,178,397], "33": [279,150,220], "34": [11,374], "58": [264,231], "62": [404,392], "69": [180,372], "74": [301,283], "76": [276,5], "82": [353,351,365], "88": [364,354,217,151], "94": [376,382], "96": [147,270]
+  },
+  "ambiguous_questions": {
+    "58": "Question asks for a political entity established from a successor, but the source path is founder of Sasanian Empire -> Walter Chrysler -> child. The gold answer is a person's name. Treat this as a gold-compatible diagnostic path, not an unambiguous entailment of the question.",
+    "62": "Question asks 'in which position', but the gold answer is the director's name, Ernst Heinkel. Broadcaster -> director explains the gold, with a question/answer-type mismatch.",
+    "82": "Country -> head of government -> head of state is a plausible interpretation of 'report to'. The source does not explicitly assert a reports-to relation. Retain ambiguity rather than claim a verified reasoning-chain failure."
+  },
+  "multi_hop_alternative_paths": {
+    "0": [{"answer":"United Kingdom","ids":[107,131,87]}],
+    "1": [{"answer":"Kyiv","ids":[175,125]}],
+    "2": [{"answer":"Japan","ids":[35,382]}],
+    "3": [{"answer":"London","ids":[235,272,378]}],
+    "4": [{"answer":"American football","ids":[419,78]}],
+    "8": [{"answer":"Europe","ids":[55,105]}],
+    "16": [{"answer":"Japan","ids":[81,382]},{"answer":"United States of America","ids":[81,160]}],
+    "30": [{"answer":"Minneapolis","ids":[52,148,9]}],
+    "32": [{"answer":"Asia","ids":[221,85,28,187]}],
+    "33": [{"answer":"Europe","ids":[18,272,211]}],
+    "34": [{"answer":"Catholicism","ids":[11,248]}],
+    "69": [{"answer":"Rome","ids":[180,206]}],
+    "74": [{"answer":"Portland","ids":[10,53]},{"answer":"Castel Gandolfo","ids":[301,117]}],
+    "76": [{"answer":"Stockholm","ids":[82,166]}],
+    "82": [{"answer":"Connachta","ids":[102,126]}],
+    "94": [{"answer":"England","ids":[296,272]},{"answer":"Italy","ids":[296,389]}],
+    "96": [{"answer":"Paris","ids":[147,128]}]
+  }
+}

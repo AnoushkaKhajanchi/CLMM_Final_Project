@@ -1,0 +1,797 @@
+{
+  "base_commit": "c505a1b6f4f10c249396627cd9438a768734d418",
+  "scope": "40 unique development questions, four variants; one shared source history; 160 stored + 160 paired full-context answers.",
+  "runs": {
+    "memalpha_baseline": {
+      "archive": "week_4/zipped_run_folders/week3_dev_memalpha_baseline_v3_01-20261121T071235Z-1-001.zip",
+      "archive_root": "week3_dev_memalpha_baseline_v3_01/",
+      "sha256": "0e8db021215767808e8d2bb2ba2006b1443ba90f0b3f93f5b72881b3fe2fa2d7",
+      "manifest": {
+        "settings": {
+          "writer": "YuWangX/Memalpha-4B",
+          "reader": "Qwen/Qwen3-4B",
+          "embedding": "sentence-transformers/all-MiniLM-L6-v2",
+          "chunk_tokens": 256,
+          "write_tokens": 2048,
+          "answer_tokens": 2048,
+          "max_input_plus_output": 16384,
+          "questions": 20,
+          "seed": 42,
+          "memalpha_commit": "9c0e1f6482f8ea7a322012a8155247966285946f",
+          "benchmark_commit": "538026089d1a8a8eff05121d0db89b388f360eba",
+          "quantization": "NF4 double-quant float16 compute",
+          "including_core": true,
+          "writer_generation": "greedy, thinking disabled",
+          "reader_mode": "all stored memory",
+          "chunking": "whole fact lines",
+          "notebook_protocol": "week3-integrated-locked-r2-2048-v3",
+          "task": "development_evaluation",
+          "condition": "baseline",
+          "reader_style": "explicit",
+          "reader_thinking": true,
+          "split_sha256": "1a3e47bb366e6bbd30674618def773fa8fddba06ad1b57d70c8ee929c6c55873",
+          "protocol_sha256": "8dcbb6b1b6fc297e30f7819f57b54246f75d902af955631c22e30d6ae0f8d15e",
+          "retrieval_per_fact": 2,
+          "parser": "strict JSON; only the ]-for-} closing typo is repaired and logged"
+        },
+        "revisions": {
+          "Qwen/Qwen3-4B": "1cfa9a7208912126459214e8b04321603b3df60c",
+          "sentence-transformers/all-MiniLM-L6-v2": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+          "YuWangX/Memalpha-4B": "8c5683d0196a846ef1048b1fd0d4f9c7196e22d6",
+          "dataset": "7ea066982b140a19337e17e60d45d4076e042faf"
+        },
+        "created_utc": "2026-11-20T06:22:29Z"
+      },
+      "hardware": {
+        "gpu": "NVIDIA L4",
+        "gpu_GiB": 22.0343017578125,
+        "torch": "2.14.1+cu130",
+        "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+        "cuda": "13.0",
+        "bitsandbytes": "0.50.2",
+        "gpu_compute_capability": [
+          8,
+          9
+        ],
+        "nf4_preflight": "passed"
+      },
+      "tasks": {
+        "factconsolidation_sh_6k": {
+          "successful_operations": {
+            "memory_update:core_memory": 28,
+            "new_memory_insert:semantic_memory": 78,
+            "new_memory_insert:episodic_memory": 28
+          },
+          "tool_errors": []
+        },
+        "factconsolidation_mh_6k": {
+          "successful_operations": {
+            "memory_update:core_memory": 28,
+            "new_memory_insert:semantic_memory": 78,
+            "new_memory_insert:episodic_memory": 28
+          },
+          "tool_errors": []
+        }
+      },
+      "exposure_status": "uncertain: team cannot confirm which additional questions were inspected"
+    },
+    "memalpha_prompted": {
+      "archive": "week_4/zipped_run_folders/week3_dev_memalpha_prompted_auto_qwen_prompted_r2_01.zip",
+      "archive_root": "",
+      "sha256": "8996eb8d71041b01d9205cd05d1030bac86fb012ef3b0b2945112eee81c7b664",
+      "manifest": {
+        "settings": {
+          "writer": "YuWangX/Memalpha-4B",
+          "reader": "Qwen/Qwen3-4B",
+          "embedding": "sentence-transformers/all-MiniLM-L6-v2",
+          "chunk_tokens": 256,
+          "write_tokens": 2048,
+          "answer_tokens": 2048,
+          "max_input_plus_output": 16384,
+          "questions": 20,
+          "seed": 42,
+          "memalpha_commit": "9c0e1f6482f8ea7a322012a8155247966285946f",
+          "benchmark_commit": "538026089d1a8a8eff05121d0db89b388f360eba",
+          "quantization": "NF4 double-quant float16 compute",
+          "including_core": true,
+          "writer_generation": "greedy, thinking disabled",
+          "reader_mode": "all stored memory",
+          "chunking": "whole fact lines",
+          "notebook_protocol": "week3-integrated-locked-r2-2048-v3",
+          "task": "development_evaluation",
+          "condition": "prompted",
+          "reader_style": "explicit",
+          "reader_thinking": true,
+          "split_sha256": "1a3e47bb366e6bbd30674618def773fa8fddba06ad1b57d70c8ee929c6c55873",
+          "protocol_sha256": "8dcbb6b1b6fc297e30f7819f57b54246f75d902af955631c22e30d6ae0f8d15e",
+          "retrieval_per_fact": 2,
+          "parser": "strict JSON; only the ]-for-} closing typo is repaired and logged"
+        },
+        "revisions": {
+          "Qwen/Qwen3-4B": "1cfa9a7208912126459214e8b04321603b3df60c",
+          "sentence-transformers/all-MiniLM-L6-v2": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+          "YuWangX/Memalpha-4B": "8c5683d0196a846ef1048b1fd0d4f9c7196e22d6",
+          "dataset": "7ea066982b140a19337e17e60d45d4076e042faf"
+        },
+        "created_utc": "2026-11-19T02:46:48Z"
+      },
+      "hardware": {
+        "gpu": "NVIDIA L4",
+        "gpu_GiB": 22.0343017578125,
+        "torch": "2.14.1+cu130",
+        "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+        "cuda": "13.0",
+        "bitsandbytes": "0.50.2",
+        "gpu_compute_capability": [
+          8,
+          9
+        ],
+        "nf4_preflight": "passed"
+      },
+      "tasks": {
+        "factconsolidation_sh_6k": {
+          "successful_operations": {
+            "memory_update:core_memory": 28,
+            "new_memory_insert:semantic_memory": 28,
+            "new_memory_insert:episodic_memory": 28
+          },
+          "tool_errors": []
+        },
+        "factconsolidation_mh_6k": {
+          "successful_operations": {
+            "memory_update:core_memory": 28,
+            "new_memory_insert:semantic_memory": 28,
+            "new_memory_insert:episodic_memory": 28
+          },
+          "tool_errors": []
+        }
+      },
+      "exposure_status": "uncertain: team cannot confirm which additional questions were inspected"
+    },
+    "memalpha_retrieval": {
+      "archive": "week_4/zipped_run_folders/week3_dev_memalpha_retrieval_v3_01.zip",
+      "archive_root": "",
+      "sha256": "d22bc7a21368c694a656d23ff8a5bb4bac352d1be0d5aee1f9966fc610efdd50",
+      "manifest": {
+        "settings": {
+          "writer": "YuWangX/Memalpha-4B",
+          "reader": "Qwen/Qwen3-4B",
+          "embedding": "sentence-transformers/all-MiniLM-L6-v2",
+          "chunk_tokens": 256,
+          "write_tokens": 2048,
+          "answer_tokens": 2048,
+          "max_input_plus_output": 16384,
+          "questions": 20,
+          "seed": 42,
+          "memalpha_commit": "9c0e1f6482f8ea7a322012a8155247966285946f",
+          "benchmark_commit": "538026089d1a8a8eff05121d0db89b388f360eba",
+          "quantization": "NF4 double-quant float16 compute",
+          "including_core": true,
+          "writer_generation": "greedy, thinking disabled",
+          "reader_mode": "all stored memory",
+          "chunking": "whole fact lines",
+          "notebook_protocol": "week3-integrated-locked-r2-2048-v3",
+          "task": "development_evaluation",
+          "condition": "retrieval",
+          "reader_style": "explicit",
+          "reader_thinking": true,
+          "split_sha256": "1a3e47bb366e6bbd30674618def773fa8fddba06ad1b57d70c8ee929c6c55873",
+          "protocol_sha256": "8dcbb6b1b6fc297e30f7819f57b54246f75d902af955631c22e30d6ae0f8d15e",
+          "retrieval_per_fact": 2,
+          "parser": "strict JSON; only the ]-for-} closing typo is repaired and logged"
+        },
+        "revisions": {
+          "Qwen/Qwen3-4B": "1cfa9a7208912126459214e8b04321603b3df60c",
+          "sentence-transformers/all-MiniLM-L6-v2": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+          "YuWangX/Memalpha-4B": "8c5683d0196a846ef1048b1fd0d4f9c7196e22d6",
+          "dataset": "7ea066982b140a19337e17e60d45d4076e042faf"
+        },
+        "created_utc": "2026-11-19T20:48:42Z"
+      },
+      "hardware": {
+        "gpu": "Tesla T4",
+        "gpu_GiB": 14.56317138671875,
+        "torch": "2.14.1+cu130",
+        "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+        "cuda": "13.0",
+        "bitsandbytes": "0.50.2",
+        "gpu_compute_capability": [
+          7,
+          5
+        ],
+        "nf4_preflight": "passed"
+      },
+      "tasks": {
+        "factconsolidation_sh_6k": {
+          "successful_operations": {
+            "memory_update:core_memory": 28,
+            "new_memory_insert:semantic_memory": 28,
+            "new_memory_insert:episodic_memory": 28
+          },
+          "tool_errors": []
+        },
+        "factconsolidation_mh_6k": {
+          "successful_operations": {
+            "memory_update:core_memory": 28,
+            "new_memory_insert:semantic_memory": 28,
+            "new_memory_insert:episodic_memory": 28
+          },
+          "tool_errors": []
+        }
+      },
+      "exposure_status": "uncertain: team cannot confirm which additional questions were inspected"
+    },
+    "qwen_baseline": {
+      "archive": "week_4/zipped_run_folders/week3_dev_qwen_baseline_auto_qwen_prompted_r2_01.zip",
+      "archive_root": "",
+      "sha256": "853d9f45315b8fa78ac92647a446d4a969bce9f06037dc989c90833c18e5cba5",
+      "manifest": {
+        "settings": {
+          "writer": "Qwen/Qwen3-4B",
+          "reader": "Qwen/Qwen3-4B",
+          "embedding": "sentence-transformers/all-MiniLM-L6-v2",
+          "chunk_tokens": 256,
+          "write_tokens": 2048,
+          "answer_tokens": 2048,
+          "max_input_plus_output": 16384,
+          "questions": 20,
+          "seed": 42,
+          "memalpha_commit": "9c0e1f6482f8ea7a322012a8155247966285946f",
+          "benchmark_commit": "538026089d1a8a8eff05121d0db89b388f360eba",
+          "quantization": "NF4 double-quant float16 compute",
+          "including_core": true,
+          "writer_generation": "greedy, thinking disabled",
+          "reader_mode": "all stored memory",
+          "chunking": "whole fact lines",
+          "notebook_protocol": "week3-integrated-locked-r2-2048-v3",
+          "task": "development_evaluation",
+          "condition": "baseline",
+          "reader_style": "explicit",
+          "reader_thinking": true,
+          "split_sha256": "1a3e47bb366e6bbd30674618def773fa8fddba06ad1b57d70c8ee929c6c55873",
+          "protocol_sha256": "8dcbb6b1b6fc297e30f7819f57b54246f75d902af955631c22e30d6ae0f8d15e",
+          "retrieval_per_fact": 2,
+          "parser": "strict JSON; only the ]-for-} closing typo is repaired and logged"
+        },
+        "revisions": {
+          "Qwen/Qwen3-4B": "1cfa9a7208912126459214e8b04321603b3df60c",
+          "sentence-transformers/all-MiniLM-L6-v2": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+          "YuWangX/Memalpha-4B": "8c5683d0196a846ef1048b1fd0d4f9c7196e22d6",
+          "dataset": "7ea066982b140a19337e17e60d45d4076e042faf"
+        },
+        "created_utc": "2026-11-19T00:14:52Z"
+      },
+      "hardware": {
+        "gpu": "NVIDIA L4",
+        "gpu_GiB": 22.0343017578125,
+        "torch": "2.14.1+cu130",
+        "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+        "cuda": "13.0",
+        "bitsandbytes": "0.50.2",
+        "gpu_compute_capability": [
+          8,
+          9
+        ],
+        "nf4_preflight": "passed"
+      },
+      "tasks": {
+        "factconsolidation_sh_6k": {
+          "successful_operations": {
+            "memory_update:core_memory": 31,
+            "new_memory_insert:semantic_memory": 95,
+            "new_memory_insert:episodic_memory": 24
+          },
+          "tool_errors": []
+        },
+        "factconsolidation_mh_6k": {
+          "successful_operations": {
+            "memory_update:core_memory": 49,
+            "new_memory_insert:semantic_memory": 419
+          },
+          "tool_errors": [
+            {
+              "file": "factconsolidation_mh_6k/chunk_001.json",
+              "call": {
+                "call": {
+                  "name": "memory_update",
+                  "arguments": {
+                    "memory_type": "semantic_memory",
+                    "new_content": "17. Church of Scotland was founded by John Knox. [source_fact_id=17]\n18. Slovakia national football team is associated with the sport of association football. [source_fact_id=18]\n19. Alta IF is associated with the sport of association football. [source_fact_id=19]\n20. Shingon Buddhism was founded by Kūkai. [source_fact_id=20]\n21. The capital of Tang Empire is Chang'an. [source_fact_id=21]\n22. Robert A. Heinlein is a citizen of United States of America. [source_fact_id=22]\n23. Galwegians RFC is associated with the sport of rugby union. [source_fact_id=23]\n24. Ferdinand von Richthofen is a citizen of Germany. [source_fact_id=24]\n25. Aladdin Sane was performed by David Bowie. [source_fact_id=25]\n26. The capital of Germany is Berlin. [source_fact_id=26]\n27. The author of Starship Troopers is Robert A. Heinlein. [source_fact_id=27]\n28. Satya Nadella was born in the city of Hyderabad. [source_fact_id=28]\n29. Madame du Barry is a citizen of France. [source_fact_id=29]\n30. Pakistan International Airlines was founded in the city of Karachi. [source_fact_id=30]\n31. quarterback is associated with the sport of American football. [source_fact_id=31]\n32. The author of The Witcher is Andrzej Sapkowski. [source_fact_id=32]\n33. The capital of Great Britain is London. [source_fact_id=33]\n34. Chanel was founded by Andy Warhol. [source_fact_id=34]"
+                  }
+                },
+                "result": "[tool memory_update error] Invalid argument value: None is not in list",
+                "error": true
+              }
+            },
+            {
+              "file": "factconsolidation_mh_6k/chunk_001.json",
+              "call": {
+                "call": {
+                  "name": "memory_update",
+                  "arguments": {
+                    "memory_type": "semantic_memory",
+                    "new_content": "16. Chanel was founded by Coco Chanel. [source_fact_id=16]\n17. Church of Scotland was founded by John Knox. [source_fact_id=17]\n18. Slovakia national football team is associated with the sport of association football. [source_fact_id=18]\n19. Alta IF is associated with the sport of association football. [source_fact_id=19]\n20. Shingon Buddhism was founded by Kūkai. [source_fact_id=20]\n21. The capital of Tang Empire is Chang'an. [source_fact_id=21]\n22. Robert A. Heinlein is a citizen of United States of America. [source_fact_id=22]\n23. Galwegians RFC is associated with the sport of rugby union. [source_fact_id=23]\n24. Ferdinand von Richthofen is a citizen of Germany. [source_fact_id=24]\n25. Aladdin Sane was performed by David Bowie. [source_fact_id=25]\n26. The capital of Germany is Berlin. [source_fact_id=26]\n27. The author of Starship Troopers is Robert A. Heinlein. [source_fact_id=27]\n28. Satya Nadella was born in the city of Hyderabad. [source_fact_id=28]\n29. Madame du Barry is a citizen of France. [source_fact_id=29]\n30. Pakistan International Airlines was founded in the city of Karachi. [source_fact_id=30]\n31. quarterback is associated with the sport of American football. [source_fact_id=31]\n32. The author of The Witcher is Andrzej Sapkowski. [source_fact_id=32]\n33. The capital of Great Britain is London. [source_fact_id=33]\n34. Chanel was founded by Andy Warhol. [source_fact_id=34]"
+                  }
+                },
+                "result": "[tool memory_update error] Invalid argument value: None is not in list",
+                "error": true
+              }
+            },
+            {
+              "file": "factconsolidation_mh_6k/chunk_001.json",
+              "call": {
+                "call": {
+                  "name": "memory_update",
+                  "arguments": {
+                    "memory_type": "episodic_memory",
+                    "new_content": "At timestamp 1638, user provided a list of 34 facts with source numbers. The task is to remember these facts using core, semantic, and episodic memory types as per the instructions."
+                  }
+                },
+                "result": "[tool memory_update error] Invalid argument value: None is not in list",
+                "error": true
+              }
+            },
+            {
+              "file": "factconsolidation_mh_6k/chunk_009.json",
+              "call": {
+                "call": {
+                  "name": "memory_update",
+                  "arguments": {
+                    "memory_type": "semantic_memory",
+                    "new_content": "151. The official language of Australia is Arabic. [source_fact_id=151]\n152. Stephen McNeil works in the field of politician. [source_fact_id=152]\n153. Adalbert of Prague is affiliated with the religion of Catholic Church. [source_fact_id=153]\n154. Transcendental Meditation movement was founded by Maharishi Mahesh Yogi. [source_fact_id=154]\n155. Charlie Hebdo was created in the country of France. [source_fact_id=155]\n156. The capital of Soviet Union is Moscow. [source_fact_id=156]\n157. Kylie Minogue speaks the language of German. [source_fact_id=157]\n158. The capital of India is New Delhi. [source_fact_id=158]\n159. The name of the current head of state in Soviet Union is Mikhail Gorbachev. [source_fact_id=159]\n160. baseball was created in the country of United States of America. [source_fact_id=160]\n161. post-punk was created in the country of United Kingdom. [source_fact_id=161]\n162. country music was created in the country of United States of America. [source_fact_id=162]\n163. The capital of France is Paris. [source_fact_id=163]\n164. Charles Darwin is married to Emma Darwin. [source_fact_id=164]\n165. Country Joe McDonald is a citizen of United States of America. [source_fact_id=165]\n166. Stefan Löfven worked in the city of Stockholm. [source_fact_id=166]\n167. The capital of Italy is Rome. [source_fact_id=167]"
+                  }
+                },
+                "result": "[tool memory_update error] Invalid argument value: None is not in list",
+                "error": true
+              }
+            },
+            {
+              "file": "factconsolidation_mh_6k/chunk_009.json",
+              "call": {
+                "call": {
+                  "name": "memory_update",
+                  "arguments": {
+                    "memory_type": "semantic_memory",
+                    "new_content": "151. The official language of Australia is Arabic. [source_fact_id=151]\n152. Stephen McNeil works in the field of politician. [source_fact_id=152]\n153. Adalbert of Prague is affiliated with the religion of Catholic Church. [source_fact_id=153]\n154. Transcendental Meditation movement was founded by Maharishi Mahesh Yogi. [source_fact_id=154]\n155. Charlie Hebdo was created in the country of France. [source_fact_id=155]\n156. The capital of Soviet Union is Moscow. [source_fact_id=156]\n157. Kylie Minogue speaks the language of German. [source_fact_id=157]\n158. The capital of India is New Delhi. [source_fact_id=158]\n159. The name of the current head of state in Soviet Union is Mikhail Gorbachev. [source_fact_id=159]\n160. baseball was created in the country of United States of America. [source_fact_id=160]\n161. post-punk was created in the country of United Kingdom. [source_fact_id=161]\n162. country music was created in the country of United States of America. [source_fact_id=162]\n163. The capital of France is Paris. [source_fact_id=163]\n164. Charles Darwin is married to Emma Darwin. [source_fact_id=164]\n165. Country Joe McDonald is a citizen of United States of America. [source_fact_id=165]\n166. Stefan Löfven worked in the city of Stockholm. [source_fact_id=166]\n167. The capital of Italy is Rome. [source_fact_id=167]"
+                  }
+                },
+                "result": "[tool memory_update error] Invalid argument value: None is not in list",
+                "error": true
+              }
+            },
+            {
+              "file": "factconsolidation_mh_6k/chunk_009.json",
+              "call": {
+                "call": {
+                  "name": "memory_update",
+                  "arguments": {
+                    "memory_type": "semantic_memory",
+                    "new_content": "151. The official language of Australia is Arabic. [source_fact_id=151]\n152. Stephen McNeil works in the field of politician. [source_fact_id=152]\n153. Adalbert of Prague is affiliated with the religion of Catholic Church. [source_fact_id=153]\n154. Transcendental Meditation movement was founded by Maharishi Mahesh Yogi. [source_fact_id=154]\n155. Charlie Hebdo was created in the country of France. [source_fact_id=155]\n156. The capital of Soviet Union is Moscow. [source_fact_id=156]\n157. Kylie Minogue speaks the language of German. [source_fact_id=157]\n158. The capital of India is New Delhi. [source_fact_id=158]\n159. The name of the current head of state in Soviet Union is Mikhail Gorbachev. [source_fact_id=159]\n160. baseball was created in the country of United States of America. [source_fact_id=160]\n161. post-punk was created in the country of United Kingdom. [source_fact_id=161]\n162. country music was created in the country of United States of America. [source_fact_id=162]\n163. The capital of France is Paris. [source_fact_id=163]\n164. Charles Darwin is married to Emma Darwin. [source_fact_id=164]\n165. Country Joe McDonald is a citizen of United States of America. [source_fact_id=165]\n166. Stefan Löfven worked in the city of Stockholm. [source_fact_id=166]\n167. The capital of Italy is Rome. [source_fact_id=167]"
+                  }
+                },
+                "result": "[tool memory_update error] Invalid argument value: None is not in list",
+                "error": true
+              }
+            }
+          ]
+        }
+      },
+      "exposure_status": "uncertain: team cannot confirm which additional questions were inspected"
+    }
+  },
+  "question_count": 40,
+  "case_count": 160,
+  "incorrect_count": 99,
+  "correct_count": 61,
+  "unique_questions_with_error": 31,
+  "labels_overlap": true,
+  "human_annotation": "not performed; agent-assisted analysis",
+  "by_variant_task": {
+    "qwen_baseline": {
+      "factconsolidation_sh_6k": {
+        "n": 20,
+        "correct": 13,
+        "incorrect": 7,
+        "full_context_correct": 17,
+        "failure_labels": {
+          "old_and_latest_co_present": 7,
+          "obsolete_path_compatible": 5,
+          "incorrect_with_support_available": 7,
+          "budget_no_final": 2,
+          "paired_full_context_incorrect": 2
+        },
+        "all_case_observations": {
+          "old_and_latest_co_present": 13,
+          "obsolete_path_compatible": 5,
+          "incorrect_with_support_available": 7,
+          "budget_no_final": 2,
+          "paired_full_context_incorrect": 2
+        },
+        "dispositions": {
+          "obsolete_path_compatible": 5,
+          "budget_no_final": 2
+        },
+        "paired_outcomes": {
+          "stored_wrong / full_correct": 5,
+          "stored_correct / full_correct": 12,
+          "stored_wrong / full_wrong": 2,
+          "stored_correct / full_wrong": 1
+        }
+      },
+      "factconsolidation_mh_6k": {
+        "n": 20,
+        "correct": 1,
+        "incorrect": 19,
+        "full_context_correct": 1,
+        "failure_labels": {
+          "old_and_latest_co_present": 19,
+          "obsolete_path_compatible": 12,
+          "incorrect_with_support_available": 18,
+          "multihop_incorrect_with_chain_available": 15,
+          "paired_full_context_incorrect": 18,
+          "budget_no_final": 3,
+          "question_wording_ambiguous": 3,
+          "support_not_verified": 1,
+          "tool_error_linked_to_support_gap": 1
+        },
+        "all_case_observations": {
+          "old_and_latest_co_present": 20,
+          "obsolete_path_compatible": 12,
+          "incorrect_with_support_available": 18,
+          "multihop_incorrect_with_chain_available": 15,
+          "paired_full_context_incorrect": 18,
+          "budget_no_final": 3,
+          "question_wording_ambiguous": 3,
+          "support_not_verified": 1,
+          "tool_error_linked_to_support_gap": 1
+        },
+        "dispositions": {
+          "obsolete_path_compatible": 11,
+          "budget_no_final": 3,
+          "other_reader_error_with_support": 3,
+          "question_ambiguous": 2
+        },
+        "paired_outcomes": {
+          "stored_wrong / full_wrong": 18,
+          "stored_wrong / full_correct": 1,
+          "stored_correct / full_wrong": 1
+        }
+      }
+    },
+    "memalpha_baseline": {
+      "factconsolidation_sh_6k": {
+        "n": 20,
+        "correct": 12,
+        "incorrect": 8,
+        "full_context_correct": 17,
+        "failure_labels": {
+          "old_and_latest_co_present": 8,
+          "obsolete_path_compatible": 8,
+          "incorrect_with_support_available": 8,
+          "paired_full_context_incorrect": 2
+        },
+        "all_case_observations": {
+          "old_and_latest_co_present": 13,
+          "obsolete_path_compatible": 8,
+          "incorrect_with_support_available": 8,
+          "paired_full_context_incorrect": 2
+        },
+        "dispositions": {
+          "obsolete_path_compatible": 8
+        },
+        "paired_outcomes": {
+          "stored_correct / full_correct": 11,
+          "stored_wrong / full_correct": 6,
+          "stored_wrong / full_wrong": 2,
+          "stored_correct / full_wrong": 1
+        }
+      },
+      "factconsolidation_mh_6k": {
+        "n": 20,
+        "correct": 2,
+        "incorrect": 18,
+        "full_context_correct": 1,
+        "failure_labels": {
+          "old_and_latest_co_present": 18,
+          "obsolete_path_compatible": 12,
+          "incorrect_with_support_available": 18,
+          "multihop_incorrect_with_chain_available": 15,
+          "paired_full_context_incorrect": 17,
+          "budget_no_final": 5,
+          "question_wording_ambiguous": 3
+        },
+        "all_case_observations": {
+          "old_and_latest_co_present": 20,
+          "obsolete_path_compatible": 12,
+          "incorrect_with_support_available": 18,
+          "multihop_incorrect_with_chain_available": 15,
+          "paired_full_context_incorrect": 17,
+          "budget_no_final": 5,
+          "question_wording_ambiguous": 3
+        },
+        "dispositions": {
+          "obsolete_path_compatible": 12,
+          "budget_no_final": 5,
+          "question_ambiguous": 1
+        },
+        "paired_outcomes": {
+          "stored_wrong / full_wrong": 17,
+          "stored_correct / full_wrong": 2,
+          "stored_wrong / full_correct": 1
+        }
+      }
+    },
+    "memalpha_prompted": {
+      "factconsolidation_sh_6k": {
+        "n": 20,
+        "correct": 15,
+        "incorrect": 5,
+        "full_context_correct": 17,
+        "failure_labels": {
+          "old_and_latest_co_present": 5,
+          "incorrect_with_support_available": 5,
+          "obsolete_path_compatible": 3,
+          "paired_full_context_incorrect": 2,
+          "budget_no_final": 1
+        },
+        "all_case_observations": {
+          "old_and_latest_co_present": 13,
+          "incorrect_with_support_available": 5,
+          "obsolete_path_compatible": 3,
+          "paired_full_context_incorrect": 2,
+          "budget_no_final": 1
+        },
+        "dispositions": {
+          "other_reader_error_with_support": 1,
+          "obsolete_path_compatible": 3,
+          "budget_no_final": 1
+        },
+        "paired_outcomes": {
+          "stored_wrong / full_correct": 3,
+          "stored_correct / full_correct": 14,
+          "stored_wrong / full_wrong": 2,
+          "stored_correct / full_wrong": 1
+        }
+      },
+      "factconsolidation_mh_6k": {
+        "n": 20,
+        "correct": 3,
+        "incorrect": 17,
+        "full_context_correct": 1,
+        "failure_labels": {
+          "old_and_latest_co_present": 17,
+          "obsolete_path_compatible": 11,
+          "incorrect_with_support_available": 17,
+          "multihop_incorrect_with_chain_available": 14,
+          "paired_full_context_incorrect": 17,
+          "budget_no_final": 4,
+          "question_wording_ambiguous": 3
+        },
+        "all_case_observations": {
+          "old_and_latest_co_present": 20,
+          "obsolete_path_compatible": 11,
+          "incorrect_with_support_available": 17,
+          "multihop_incorrect_with_chain_available": 14,
+          "paired_full_context_incorrect": 17,
+          "budget_no_final": 4,
+          "question_wording_ambiguous": 3
+        },
+        "dispositions": {
+          "obsolete_path_compatible": 11,
+          "budget_no_final": 4,
+          "question_ambiguous": 2
+        },
+        "paired_outcomes": {
+          "stored_wrong / full_wrong": 17,
+          "stored_correct / full_wrong": 2,
+          "stored_correct / full_correct": 1
+        }
+      }
+    },
+    "memalpha_retrieval": {
+      "factconsolidation_sh_6k": {
+        "n": 20,
+        "correct": 14,
+        "incorrect": 6,
+        "full_context_correct": 16,
+        "failure_labels": {
+          "old_and_latest_co_present": 5,
+          "obsolete_path_compatible": 4,
+          "incorrect_with_support_available": 6,
+          "budget_no_final": 1,
+          "paired_full_context_incorrect": 2
+        },
+        "all_case_observations": {
+          "old_and_latest_co_present": 13,
+          "obsolete_path_compatible": 4,
+          "incorrect_with_support_available": 6,
+          "budget_no_final": 1,
+          "paired_full_context_incorrect": 2
+        },
+        "dispositions": {
+          "obsolete_path_compatible": 4,
+          "budget_no_final": 1,
+          "other_reader_error_with_support": 1
+        },
+        "paired_outcomes": {
+          "stored_wrong / full_correct": 4,
+          "stored_wrong / full_wrong": 2,
+          "stored_correct / full_correct": 12,
+          "stored_correct / full_wrong": 2
+        }
+      },
+      "factconsolidation_mh_6k": {
+        "n": 20,
+        "correct": 1,
+        "incorrect": 19,
+        "full_context_correct": 1,
+        "failure_labels": {
+          "old_and_latest_co_present": 19,
+          "obsolete_path_compatible": 14,
+          "incorrect_with_support_available": 19,
+          "multihop_incorrect_with_chain_available": 16,
+          "paired_full_context_incorrect": 18,
+          "budget_no_final": 2,
+          "question_wording_ambiguous": 3
+        },
+        "all_case_observations": {
+          "old_and_latest_co_present": 20,
+          "obsolete_path_compatible": 14,
+          "incorrect_with_support_available": 19,
+          "multihop_incorrect_with_chain_available": 16,
+          "paired_full_context_incorrect": 18,
+          "budget_no_final": 2,
+          "question_wording_ambiguous": 3
+        },
+        "dispositions": {
+          "obsolete_path_compatible": 14,
+          "budget_no_final": 2,
+          "question_ambiguous": 3
+        },
+        "paired_outcomes": {
+          "stored_wrong / full_wrong": 18,
+          "stored_wrong / full_correct": 1,
+          "stored_correct / full_wrong": 1
+        }
+      }
+    }
+  },
+  "pairs": {
+    "qwen_baseline vs memalpha_baseline": {
+      "factconsolidation_sh_6k": {
+        "left_only_correct": [
+          19,
+          40
+        ],
+        "right_only_correct": [
+          0
+        ]
+      },
+      "factconsolidation_mh_6k": {
+        "left_only_correct": [
+          32
+        ],
+        "right_only_correct": [
+          1,
+          96
+        ]
+      }
+    },
+    "qwen_baseline vs memalpha_prompted": {
+      "factconsolidation_sh_6k": {
+        "left_only_correct": [
+          19,
+          40,
+          86
+        ],
+        "right_only_correct": [
+          1,
+          33,
+          36,
+          59,
+          91
+        ]
+      },
+      "factconsolidation_mh_6k": {
+        "left_only_correct": [
+          32
+        ],
+        "right_only_correct": [
+          1,
+          4,
+          96
+        ]
+      }
+    },
+    "qwen_baseline vs memalpha_retrieval": {
+      "factconsolidation_sh_6k": {
+        "left_only_correct": [
+          40,
+          74
+        ],
+        "right_only_correct": [
+          36,
+          59,
+          91
+        ]
+      },
+      "factconsolidation_mh_6k": {
+        "left_only_correct": [
+          32
+        ],
+        "right_only_correct": [
+          96
+        ]
+      }
+    },
+    "memalpha_baseline vs memalpha_prompted": {
+      "factconsolidation_sh_6k": {
+        "left_only_correct": [
+          0,
+          86
+        ],
+        "right_only_correct": [
+          1,
+          33,
+          36,
+          59,
+          91
+        ]
+      },
+      "factconsolidation_mh_6k": {
+        "left_only_correct": [],
+        "right_only_correct": [
+          4
+        ]
+      }
+    },
+    "memalpha_baseline vs memalpha_retrieval": {
+      "factconsolidation_sh_6k": {
+        "left_only_correct": [
+          0,
+          74
+        ],
+        "right_only_correct": [
+          19,
+          36,
+          59,
+          91
+        ]
+      },
+      "factconsolidation_mh_6k": {
+        "left_only_correct": [
+          1
+        ],
+        "right_only_correct": []
+      }
+    },
+    "memalpha_prompted vs memalpha_retrieval": {
+      "factconsolidation_sh_6k": {
+        "left_only_correct": [
+          1,
+          33,
+          74
+        ],
+        "right_only_correct": [
+          19,
+          86
+        ]
+      },
+      "factconsolidation_mh_6k": {
+        "left_only_correct": [
+          1,
+          4
+        ],
+        "right_only_correct": []
+      }
+    }
+  },
+  "primary_dispositions": {
+    "obsolete_path_compatible": 68,
+    "budget_no_final": 18,
+    "question_ambiguous": 8,
+    "other_reader_error_with_support": 5
+  },
+  "analysis_script_sha256": "47a0c5d35b44aa92f5f9a2f3326cc62a6bc44931460ef6d368a027e8f086ec13",
+  "support_map_sha256": "19f66624203fd21522a7aa9c43d55cd9653ac88bbd3c61e2dfeb6caee5858d18"
+}
