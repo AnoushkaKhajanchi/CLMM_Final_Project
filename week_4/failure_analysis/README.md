@@ -4,6 +4,8 @@ Completed agent-assisted review of all 40 development questions across four writ
 
 Start with the [failure analysis report](FAILURE_ANALYSIS_REPORT.md). For all individual cases use the [40-question review](results/QUESTION_REVIEW.md). The [numeric tables](results/FAILURE_TABLES.md) show denominators and paired controls.
 
+The [finer question-pattern report](PATTERN_ANALYSIS_REPORT.md) compares subject matter, number of links, position/number of changed relations, update spacing and recency. [Pattern tables](results/PATTERN_TABLES.md) and [question features with per-variant counts](results/question_patterns.json) support every comparison. The strongest patterns concern conflict structure; topic and timing effects remain uncertain.
+
 ## Main observations
 
 - Required gold-mapped source assertions are present in 98 of the 99 incorrect cases, including one checked spelling variation. Three MH question wordings are ambiguous, so presence is not proof of unambiguous entailment in those cases.
@@ -35,6 +37,7 @@ From the repository root:
 
 ```bash
 python3 week_4/failure_analysis/analyze_failures.py
+python3 week_4/failure_analysis/analyze_patterns.py
 python3 -m unittest discover -s week_4/failure_analysis -p 'test_*.py' -v
 ```
 
