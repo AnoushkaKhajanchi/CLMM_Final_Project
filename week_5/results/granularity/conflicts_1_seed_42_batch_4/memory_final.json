@@ -1,0 +1,69 @@
+{
+  "core": "The user has provided information about several people and their preferences. Ada lives in Rome, Ben lives in Oslo, Cara lives in Lima, Dion lives in Seoul, and Mira likes chess. Additionally, Person6, Person8, Person4, Person5, Person13, Person9, Person11, Person7, Person3, Person10, and Person2 all like gardening. Person0, Person1, Person12, and Person14 also like gardening.",
+  "semantic": [
+    {
+      "caf4": "[source_fact_id=1] Ada lives in Paris."
+    },
+    {
+      "74a4": "[source_fact_id=2] Ben lives in Oslo."
+    },
+    {
+      "d3e3": "[source_fact_id=3] Cara lives in Lima."
+    },
+    {
+      "9ea1": "[source_fact_id=4] Dion lives in Seoul."
+    },
+    {
+      "db5b": "[source_fact_id=5] Mira likes chess."
+    },
+    {
+      "52bd": "Person6 likes gardening. [source_fact_id=20]"
+    },
+    {
+      "ecbd": "Person8 likes gardening. [source_fact_id=21]"
+    },
+    {
+      "6a6e": "Person4 likes gardening. [source_fact_id=22]"
+    },
+    {
+      "e563": "Person5 likes gardening. [source_fact_id=23]"
+    },
+    {
+      "95d7": "Person13 likes gardening. [source_fact_id=24]"
+    },
+    {
+      "c514": "Person9 likes gardening. [source_fact_id=25]"
+    },
+    {
+      "76ab": "Person11 likes gardening. [source_fact_id=26]"
+    },
+    {
+      "44f1": "Person7 likes gardening. [source_fact_id=27]"
+    },
+    {
+      "8b06": "Person0 likes gardening. [source_fact_id=28]"
+    },
+    {
+      "ce0c": "Person1 likes gardening. [source_fact_id=29]"
+    },
+    {
+      "43c9": "Person12 likes gardening. [source_fact_id=30]"
+    },
+    {
+      "71c8": "Person14 likes gardening. [source_fact_id=31]"
+    },
+    {
+      "7913": "Person3 likes gardening. [source_fact_id=32]"
+    },
+    {
+      "32de": "Person10 likes gardening. [source_fact_id=33]"
+    },
+    {
+      "3e65": "Ada lives in Rome. [source_fact_id=34]"
+    },
+    {
+      "e634": "Person2 likes gardening. [source_fact_id=35]"
+    }
+  ],
+  "episodic": []
+}

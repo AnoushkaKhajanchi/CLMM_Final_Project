@@ -1,0 +1,28 @@
+{
+  "core": "The user has provided new information about people's preferences and locations. The key facts include:\n- Ada lives in Rome (source_fact_id=34)\n- Person6 likes gardening (source_fact_id=20)\n- Person8 likes gardening (source_fact_id=21)\n- Person4 likes gardening (source_fact_id=22)\n- Person5 likes gardening (source_fact_id=23)\n- Person13 likes gardening (source_fact_id=24)\n- Person9 likes gardening (source_fact_id=25)\n- Person11 likes gardening (source_fact_id=26)\n- Person7 likes gardening (source_fact_id=27)\n- Person0 likes gardening (source_fact_id=28)\n- Person1 likes gardening (source_fact_id=29)\n- Person12 likes gardening (source_fact_id=30)\n- Person14 likes gardening (source_fact_id=31)\n- Person3 likes gardening (source_fact_id=32)\n- Person10 likes gardening (source_fact_id=33)\n- Person2 likes gardening (source_fact_id=35)",
+  "semantic": [
+    {
+      "79f8": "[source_fact_id=1] Ada lives in Paris."
+    },
+    {
+      "552a": "[source_fact_id=2] Ben lives in Oslo."
+    },
+    {
+      "93be": "[source_fact_id=3] Cara lives in Lima."
+    },
+    {
+      "2c0e": "[source_fact_id=4] Dion lives in Seoul."
+    },
+    {
+      "0f7f": "[source_fact_id=5] Mira likes chess."
+    },
+    {
+      "a0b5": "Person6 likes gardening (source_fact_id=20)\nPerson8 likes gardening (source_fact_id=21)\nPerson4 likes gardening (source_fact_id=22)\nPerson5 likes gardening (source_fact_id=23)\nPerson13 likes gardening (source_fact_id=24)\nPerson9 likes gardening (source_fact_id=25)\nPerson11 likes gardening (source_fact_id=26)\nPerson7 likes gardening (source_fact_id=27)\nPerson0 likes gardening (source_fact_id=28)\nPerson1 likes gardening (source_fact_id=29)\nPerson12 likes gardening (source_fact_id=30)\nPerson14 likes gardening (source_fact_id=31)\nPerson3 likes gardening (source_fact_id=32)\nPerson10 likes gardening (source_fact_id=33)\nPerson2 likes gardening (source_fact_id=35)\nAda lives in Rome (source_fact_id=34)"
+    }
+  ],
+  "episodic": [
+    {
+      "55cc": "At timestamp t, user provided new information about people's preferences and locations. The key facts include:\n- Ada lives in Rome (source_fact_id=34)\n- Person6 likes gardening (source_fact_id=20)\n- Person8 likes gardening (source_fact_id=21)\n- Person4 likes gardening (source_fact_id=22)\n- Person5 likes gardening (source_fact_id=23)\n- Person13 likes gardening (source_fact_id=24)\n- Person9 likes gardening (source_fact_id=25)\n- Person11 likes gardening (source_fact_id=26)\n- Person7 likes gardening (source_fact_id=27)\n- Person0 likes gardening (source_fact_id=28)\n- Person1 likes gardening (source_fact_id=29)\n- Person12 likes gardening (source_fact_id=30)\n- Person14 likes gardening (source_fact_id=31)\n- Person3 likes gardening (source_fact_id=32)\n- Person10 likes gardening (source_fact_id=33)\n- Person2 likes gardening (source_fact_id=35)"
+    }
+  ]
+}

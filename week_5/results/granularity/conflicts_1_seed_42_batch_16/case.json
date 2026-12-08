@@ -1,0 +1,120 @@
+{
+  "old": [
+    [
+      1,
+      "Ada lives in Paris."
+    ],
+    [
+      2,
+      "Ben lives in Oslo."
+    ],
+    [
+      3,
+      "Cara lives in Lima."
+    ],
+    [
+      4,
+      "Dion lives in Seoul."
+    ],
+    [
+      5,
+      "Mira likes chess."
+    ]
+  ],
+  "incoming": [
+    [
+      20,
+      "Person6 likes gardening."
+    ],
+    [
+      21,
+      "Person8 likes gardening."
+    ],
+    [
+      22,
+      "Person4 likes gardening."
+    ],
+    [
+      23,
+      "Person5 likes gardening."
+    ],
+    [
+      24,
+      "Person13 likes gardening."
+    ],
+    [
+      25,
+      "Person9 likes gardening."
+    ],
+    [
+      26,
+      "Person11 likes gardening."
+    ],
+    [
+      27,
+      "Person7 likes gardening."
+    ],
+    [
+      28,
+      "Person0 likes gardening."
+    ],
+    [
+      29,
+      "Person1 likes gardening."
+    ],
+    [
+      30,
+      "Person12 likes gardening."
+    ],
+    [
+      31,
+      "Person14 likes gardening."
+    ],
+    [
+      32,
+      "Person3 likes gardening."
+    ],
+    [
+      33,
+      "Person10 likes gardening."
+    ],
+    [
+      34,
+      "Ada lives in Rome."
+    ],
+    [
+      35,
+      "Person2 likes gardening."
+    ]
+  ],
+  "pairs": [
+    [
+      [
+        1,
+        "Ada lives in Paris."
+      ],
+      [
+        34,
+        "Ada lives in Rome."
+      ]
+    ]
+  ],
+  "protected": [
+    [
+      2,
+      "Ben lives in Oslo."
+    ],
+    [
+      3,
+      "Cara lives in Lima."
+    ],
+    [
+      4,
+      "Dion lives in Seoul."
+    ],
+    [
+      5,
+      "Mira likes chess."
+    ]
+  ]
+}

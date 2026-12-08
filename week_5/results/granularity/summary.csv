@@ -1,0 +1,4 @@
+conflict_count,seed,batch_size,conflicts,resolved,latest_retained,stale_retained,incoming_retained,incoming_total,protected_retained,protected_total,capped_batches,calls,output_tokens,input_tokens,seconds
+1,42,1,1,0,1,1,16,16,4,4,0,32,3351,24014,285.74429440999984
+1,42,4,1,0,1,1,16,16,4,4,0,20,1453,6177,121.8668302420001
+1,42,16,1,0,0,1,0,16,4,4,0,3,786,1588,73.19024499499983

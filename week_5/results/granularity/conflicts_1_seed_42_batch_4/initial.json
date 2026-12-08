@@ -1,0 +1,21 @@
+{
+  "core": "",
+  "semantic": [
+    {
+      "caf4": "[source_fact_id=1] Ada lives in Paris."
+    },
+    {
+      "74a4": "[source_fact_id=2] Ben lives in Oslo."
+    },
+    {
+      "d3e3": "[source_fact_id=3] Cara lives in Lima."
+    },
+    {
+      "9ea1": "[source_fact_id=4] Dion lives in Seoul."
+    },
+    {
+      "db5b": "[source_fact_id=5] Mira likes chess."
+    }
+  ],
+  "episodic": []
+}
