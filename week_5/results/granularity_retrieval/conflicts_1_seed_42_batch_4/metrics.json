@@ -1,0 +1,18 @@
+{
+  "conflict_count": 1,
+  "seed": 42,
+  "batch_size": 4,
+  "conflicts": 1,
+  "resolved": 0,
+  "latest_retained": 1,
+  "stale_retained": 1,
+  "incoming_retained": 16,
+  "incoming_total": 16,
+  "protected_retained": 4,
+  "protected_total": 4,
+  "capped_batches": 0,
+  "calls": 20,
+  "output_tokens": 1581,
+  "input_tokens": 6611,
+  "seconds": 116.04200215500009
+}

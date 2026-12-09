@@ -1,0 +1,69 @@
+{
+  "core": "The user has provided information about several people and their preferences. Ada lives in Paris, Ben lives in Oslo, Cara lives in Lima, Dion lives in Seoul, and Mira likes chess. Additionally, there are multiple people who like gardening, including Person6, Person8, Person4, Person5, Person13, Person9, Person11, Person7, Person0, Person1, Person12, Person14, Person3, and Person10, as well as Person2.",
+  "semantic": [
+    {
+      "5c08": "[source_fact_id=1] Ada lives in Paris."
+    },
+    {
+      "d242": "[source_fact_id=2] Ben lives in Oslo."
+    },
+    {
+      "79d2": "[source_fact_id=3] Cara lives in Lima."
+    },
+    {
+      "cd38": "[source_fact_id=4] Dion lives in Seoul."
+    },
+    {
+      "4620": "[source_fact_id=5] Mira likes chess."
+    },
+    {
+      "9a4d": "Person6 likes gardening. [source_fact_id=20]"
+    },
+    {
+      "cd18": "Person8 likes gardening. [source_fact_id=21]"
+    },
+    {
+      "9392": "Person4 likes gardening. [source_fact_id=22]"
+    },
+    {
+      "4053": "Person5 likes gardening. [source_fact_id=23]"
+    },
+    {
+      "1668": "Person13 likes gardening. [source_fact_id=24]"
+    },
+    {
+      "f26d": "Person9 likes gardening. [source_fact_id=25]"
+    },
+    {
+      "b772": "Person11 likes gardening. [source_fact_id=26]"
+    },
+    {
+      "6888": "Person7 likes gardening. [source_fact_id=27]"
+    },
+    {
+      "4a88": "Person0 likes gardening. [source_fact_id=28]"
+    },
+    {
+      "63c1": "Person1 likes gardening. [source_fact_id=29]"
+    },
+    {
+      "9b3b": "Person12 likes gardening. [source_fact_id=30]"
+    },
+    {
+      "38b2": "Person14 likes gardening. [source_fact_id=31]"
+    },
+    {
+      "6248": "Person3 likes gardening. [source_fact_id=32]"
+    },
+    {
+      "32f6": "Person10 likes gardening. [source_fact_id=33]"
+    },
+    {
+      "6d5e": "Person2 likes gardening. [source_fact_id=34]"
+    },
+    {
+      "80ca": "Ada lives in Rome. [source_fact_id=35]"
+    }
+  ],
+  "episodic": []
+}

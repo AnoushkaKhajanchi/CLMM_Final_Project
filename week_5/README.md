@@ -119,6 +119,57 @@ retention values.
 The original experimental outputs are preserved for
 reproducibility.
 
+## Experiment 2b: Granularity with the Old Note Visible (Dominick)
+
+### Motivation
+
+In Experiment 2 the old fact ("Ada lives in Paris") was not
+visible when the update arrived: the writer only sees its 5
+most recent notes. This run repeats Experiment 2 with
+writer-side retrieval on, so the old note is shown each time.
+
+### Experimental Setup
+
+- Same notebook (`prompted_granularity.ipynb`) and same case
+  (seed 42, 1 conflict, 16 incoming facts, batch 1 / 4 / 16).
+- Two changed settings: `RUN_VARIANT = 'memalpha_retrieval'`
+  (conflict instruction plus the 2 best-matching existing notes
+  per incoming fact, with their memory IDs) and
+  `RUN_TAG = 'granularity_retrieval_01'`.
+- Thinking off, 2048-token write budget.
+
+### Results
+
+| Metric | Batch 1 | Batch 4 | Batch 16 |
+|---|---:|---:|---:|
+| Old note shown when update arrived | Yes (top match) | Yes | Yes |
+| Conflicts resolved | 0/1 | 0/1 | 0/1 |
+| Stale fact retained | Yes | Yes | Yes |
+| Protected facts retained | 4/4 | 4/4 | 4/4 |
+| Capped generations | 0 | 0 | 0 |
+| Runtime (seconds) | 325.6 | 116.0 | 69.0 |
+
+### Findings
+
+- Visibility plus atomic processing still did not produce an
+  update. In every batch size the writer inserted "Ada lives in
+  Rome" as a new note and left the Paris note unchanged.
+- At batch size 1 the writer clearly registered the change: it
+  rewrote its core summary to "Ada lives in Rome", yet used
+  `new_memory_insert` for the semantic fact instead of
+  `memory_update` on the displayed Paris note.
+- At batch size 4 the writer stated "No changes needed for
+  existing semantic memory entries."
+- This points to operation selection (bottleneck 3 below)
+  rather than accessibility or granularity.
+
+### Scoring Note
+
+`summary.csv` reports 14/16 incoming facts retained for batch
+16. All 16 were saved; the writer swapped the source numbers
+of facts 34 and 35 (Rome is tagged 35), so the strict
+ID-plus-text scorer misses two of them.
+
 ## Overall Findings
 
 The experiments motivate three potential bottlenecks
@@ -164,4 +215,11 @@ under the tested conditions.
 - results/thinking_2048/: Thinking-enabled pilot.
 - results/thinking_4096/: Increased-budget pilot.
 - results/granularity/: Batch-size ablation pilot.
+- results/granularity_retrieval/: Same pilot with the old
+  note visible (writer-side retrieval).
+
+The Nov 24 one-fact-per-note quick test
+(`memalpha_retrieval_split`, first 10 batches per set) is in
+`week_4/zipped_run_folders/`; its code is in
+`week_3/scripts/protocol.py` (`split_fact_notes`).
 
